@@ -1,4 +1,8 @@
-from patchwork.scoring import suggest_reviewers
+from patchwork.scoring import review_label, suggest_reviewers
+
+
+def test_review_label_shows_the_count():
+    assert review_label(2) == "Reviews: 2"
 
 
 def test_author_is_never_suggested():

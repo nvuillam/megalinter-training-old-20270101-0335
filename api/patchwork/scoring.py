@@ -11,4 +11,4 @@ def suggest_reviewers(pulls: list, author: str) -> list[str]:
 
 
 def review_label(count: int) -> str:
-    return "Reviews: " + count
+    return f"Reviews: {count}"

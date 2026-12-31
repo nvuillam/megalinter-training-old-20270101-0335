@@ -1,0 +1,79 @@
+# Configuration file for MegaLinter
+#
+# See all available variables at https://megalinter.io/latest/config-file/ and in
+# linters documentation
+---
+# MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents
+MEGALINTER_FLAVOR: all
+MEGALINTER_VERSION: beta
+
+# all, none, or list of linter keys
+APPLY_FIXES: all
+
+# If you use ENABLE variable, all other languages/formats/tooling-formats will
+# be disabled by default
+# ENABLE:
+
+# If you use ENABLE_LINTERS variable, all other linters will be disabled by
+# default
+# ENABLE_LINTERS:
+
+# DISABLE:
+# - COPYPASTE # Uncomment to disable checks of excessive copy-pastes
+# - SPELL # Uncomment to disable checks of spelling mistakes
+
+SHOW_ELAPSED_TIME: true
+
+# Linters left out of MegaLinter, in CI and on developer machines
+DISABLE_LINTERS:
+  # Slow, and Trivy and OSV-Scanner find the same vulnerabilities
+  - REPOSITORY_GRYPE
+  # The next ones fail when a website they depend on fails
+  - TERRAFORM_TFLINT
+  - KUBERNETES_KUBECONFORM
+  - JSON_V8R
+  - YAML_V8R
+
+# Uncomment if you want MegaLinter to detect errors but not block CI to pass
+# DISABLE_ERRORS: true
+
+# Accepted lint debt, from the CI counts of 2026-12-31: today's errors pass, one
+# more fails. Lower each limit as errors are fixed, remove it at 0
+COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1: fetchDrafts copies fetchPulls
+DOCKERFILE_HADOLINT_DISABLE_ERRORS_IF_LESS_THAN: 4 # 3: image hygiene
+MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: README.md layout
+PYTHON_FLAKE8_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: long line, == None
+PYTHON_PYLINT_DISABLE_ERRORS_IF_LESS_THAN: 15 # 14: docstrings, == None
+PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1: == None
+SPELL_CSPELL_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: typos in README.md
+TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: unused variable, any type
+
+# Checks external websites: its result changes without any change of the code,
+# so it reports without blocking
+DISABLE_ERRORS_LINTERS:
+  - SPELL_LYCHEE
+
+# Linters run by native mode (without Docker). CI keeps running every active linter
+NATIVE_LINTERS:
+  - ACTION_ACTIONLINT
+  - ACTION_ZIZMOR
+  - BASH_EXEC
+  - BASH_SHELLCHECK
+  - BASH_SHFMT
+  - DOCKERFILE_HADOLINT
+  - JAVASCRIPT_ES
+  - JAVASCRIPT_STANDARD
+  - JSON_JSONLINT
+  - JSON_PRETTIER
+  - MARKDOWN_MARKDOWNLINT
+  - MARKDOWN_MARKDOWN_TABLE_FORMATTER
+  - PYTHON_BANDIT
+  - PYTHON_BLACK
+  - PYTHON_FLAKE8
+  - PYTHON_ISORT
+  - PYTHON_RUFF
+  - PYTHON_TY
+  - SQL_SQLFLUFF
+  - TYPESCRIPT_ES
+  - YAML_PRETTIER
+  - YAML_YAMLLINT

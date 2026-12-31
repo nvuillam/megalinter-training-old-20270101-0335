@@ -1,6 +1,6 @@
 """Patchwork API: lists the open pull requests of a repository and suggests reviewers."""
+
 import json
-import os
 import sys
 
 from .db import find_pull_requests
@@ -15,4 +15,6 @@ def handle_request(repo, author=None):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit("Usage: python -m patchwork.app <owner/repository>")
     print(handle_request(sys.argv[1]))

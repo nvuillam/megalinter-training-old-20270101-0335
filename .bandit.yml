@@ -1,0 +1,6 @@
+---
+# B101 (use of assert) is skipped in test files only: assert is how pytest
+# tests are written. Every other check still runs on them.
+assert_used:
+  skips:
+    - "*/test_*.py"

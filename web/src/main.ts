@@ -6,7 +6,12 @@ export function render(repo: any): void {
     fetchPulls(repo).then((pulls: PullRequest[]) => {
         const list = document.getElementById("pulls")
         if (list) {
-            list.innerHTML = pulls.map((pull) => `<li>${pull.title} (${pull.suggestions.join(", ")})</li>`).join("")
+            // textContent: a pull request title must never be read as HTML
+            list.replaceChildren(...pulls.map((pull) => {
+                const item = document.createElement("li")
+                item.textContent = `${pull.title} (${pull.suggestions.join(", ")})`
+                return item
+            }))
         }
     })
 }
