@@ -1,15 +1,6 @@
 {
-  "description": "Words accepted as correct: tool and file names (devskim, pipx, pylint, pyrightconfig, pytest, shfmt, sqlfluff), docstrings, Python and Docker terms (healthcheck, pycache, pythonpath), MegaLinter linter keys (ISORT, JSONLINT, KUBECONFORM, SHELLCHECK, SQLFLUFF, TFLINT), the sample GitHub owner (octo), the word hackathon, the names of the hackathon team and sparkline",
-  "ignorePaths": [
-    "**/node_modules/**",
-    "**/vscode-extension/**",
-    "**/.git/**",
-    "**/.pnpm-lock.json",
-    ".vscode",
-    "megalinter",
-    "package-lock.json",
-    "report"
-  ],
+  "description": "Words accepted as correct: tool and file names (devskim, pipx, pylint, pyrightconfig, pytest, shfmt, sqlfluff), docstrings, Python and Docker terms (healthcheck, pycache, pythonpath), MegaLinter linter keys (ISORT, JSONLINT, KUBECONFORM, SHELLCHECK, SQLFLUFF, TFLINT), the sample GitHub owner (octo), the word hackathon, the names of the hackathon team and sparkline. Ignored paths: git internals, and installed or locked dependencies we do not write",
+  "ignorePaths": ["**/node_modules/**", "**/.git/**", "package-lock.json"],
   "language": "en",
   "noConfigSearch": true,
   "words": [

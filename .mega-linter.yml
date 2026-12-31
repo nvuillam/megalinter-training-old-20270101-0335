@@ -24,6 +24,12 @@ APPLY_FIXES: all
 
 SHOW_ELAPSED_TIME: true
 
+# Paths ignored in the own settings of a linter, where no comment can be written:
+# - .devskim.json: git internals, MegaLinter reports and the skills lock file
+# - .jscpd.json: git internals, virtual environments and caches, which are not
+#   our code, and .github/, where the MegaLinter workflow template and the
+#   installed agents repeat themselves
+
 # Skills and sub-agents installed from oxsecurity/megalinter, with their lock
 # file: the team does not write them, and an update overwrites any fix. No linter
 # checks these paths, security scanners included: keep our own files out of them
