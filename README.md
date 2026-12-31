@@ -42,3 +42,33 @@ python -m patchwork.app octo/demo 5
 The API will receive the repository name and return the suggested reviewers.
 
 The design notes are in the [hackathon wiki](https://github.com/oxsecurity/patchwork-hackathon-notes/wiki).
+
+## Git hooks
+
+MegaLinter can check your code on each commit (staged files) and on each push
+(whole repository), without Docker. It runs the linters listed in
+`NATIVE_LINTERS` in `.mega-linter.yml`. CI runs more linters, so a pull request
+can still fail after the hooks pass.
+
+You need Node.js, [uv](https://docs.astral.sh/uv/) and, on Windows, Git Bash.
+Each of us installs the hooks once per clone, from the repository folder:
+
+```bash
+# Install the linters, then the git hooks
+npx mega-linter-runner@beta --install-linters
+npx mega-linter-runner@beta --install-hooks pre-commit pre-push
+```
+
+Some linters, such as ESLint, can run code from this repository. The hooks skip
+them until you approve the repository on your machine. Review the configuration,
+then run this in a terminal:
+
+```bash
+npx mega-linter-runner@beta --approve-repo
+```
+
+The approval is asked again when the linter configuration changes.
+
+The hooks can fix files, and they stop the commit or the push when errors remain.
+Review the fixes and stage them before you try again. To remove the hooks, run
+`npx mega-linter-runner@beta --uninstall-hooks`.
