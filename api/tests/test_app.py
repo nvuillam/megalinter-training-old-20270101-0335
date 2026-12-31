@@ -1,13 +1,14 @@
 import runpy
 import sys
 
-import pytest
-
 
 def test_missing_repository_prints_usage(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["patchwork.app"])
+    message = ""
 
-    with pytest.raises(SystemExit) as error:
+    try:
         runpy.run_module("patchwork.app", run_name="__main__")
+    except SystemExit as error:
+        message = str(error)
 
-    assert "Usage:" in str(error.value)
+    assert "Usage:" in message
