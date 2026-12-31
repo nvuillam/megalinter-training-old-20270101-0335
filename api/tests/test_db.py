@@ -1,9 +1,12 @@
+"""Tests of the database access."""
+
 import sqlite3
 
 from patchwork import db
 
 
 def test_repository_name_is_not_read_as_sql(tmp_path, monkeypatch):
+    """A repository name can not change the query."""
     database = str(tmp_path / "patchwork.db")
     connection = sqlite3.connect(database)
     connection.execute("CREATE TABLE pull_requests (id, repo, title, author, state)")

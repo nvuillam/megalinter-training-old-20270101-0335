@@ -1,3 +1,5 @@
+"""Tests of the API."""
+
 import json
 import runpy
 import sys
@@ -6,6 +8,7 @@ from patchwork import app
 
 
 def test_missing_repository_prints_usage(monkeypatch):
+    """Without a repository, the command says how to use it."""
     monkeypatch.setattr(sys, "argv", ["patchwork.app"])
     message = ""
 
@@ -35,3 +38,11 @@ def test_number_of_reviewers_can_be_chosen(monkeypatch):
     except ValueError as error:
         message = str(error)
     assert "negative" in message
+
+
+def test_request_without_author_is_from_an_unknown_one(monkeypatch):
+    """A caller who does not give an author is treated as "unknown"."""
+    pulls = [(1, "Change", "unknown"), (2, "Change", "maya")]
+    monkeypatch.setattr(app, "find_pull_requests", lambda repo: pulls)
+
+    assert json.loads(app.handle_request("octo/demo"))["suggestions"] == ["maya"]

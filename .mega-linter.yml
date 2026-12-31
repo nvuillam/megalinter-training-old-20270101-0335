@@ -44,17 +44,6 @@ DISABLE_LINTERS:
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
-# Accepted lint debt, from the CI counts of 2026-12-31: today's errors pass, one
-# more fails. Lower each limit as errors are fixed, remove it at 0
-COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1: fetchDrafts copies fetchPulls
-DOCKERFILE_HADOLINT_DISABLE_ERRORS_IF_LESS_THAN: 4 # 3: image hygiene
-MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: README.md layout
-PYTHON_FLAKE8_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: long line, == None
-PYTHON_PYLINT_DISABLE_ERRORS_IF_LESS_THAN: 15 # 14: docstrings, == None
-PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1: == None
-SPELL_CSPELL_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: typos in README.md
-TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: unused variable, any type
-
 # MegaLinter does not install the dependencies of the API: pylint and ty need them
 # to resolve the imports
 PYTHON_PYLINT_PRE_COMMANDS:

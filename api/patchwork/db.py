@@ -6,6 +6,7 @@ DATABASE = "patchwork.db"
 
 
 def find_pull_requests(repo):
+    """Return the open pull requests of a repository."""
     connection = sqlite3.connect(DATABASE)
     query = (
         "SELECT id, title, author FROM pull_requests WHERE repo = ? AND state = 'open'"
@@ -14,6 +15,7 @@ def find_pull_requests(repo):
 
 
 def count_pull_requests(repo):
+    """Count the pull requests of a repository, open or not."""
     connection = sqlite3.connect(DATABASE)
     rows = connection.execute(
         "SELECT COUNT(*) FROM pull_requests WHERE repo = ?", (repo,)
