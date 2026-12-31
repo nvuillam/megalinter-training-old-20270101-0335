@@ -23,4 +23,14 @@ module.exports = [
       "no-unused-vars": "off",
     },
   },
+  {
+    // This file is a CommonJS module run by Node: require and module exist there
+    files: ["eslint.config.js"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
 ];

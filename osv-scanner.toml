@@ -1,0 +1,19 @@
+# requirements.txt only pins requests. The two versions below are the scanner's
+# own resolution of its dependencies: an install on 2026-12-31 gets certifi
+# 2026.11.20 and idna 3.22, both fixed. Only these exact versions are ignored.
+
+[[PackageOverrides]]
+name = "certifi"
+version = "2026.7.22"
+ecosystem = "PyPI"
+vulnerability.ignore = true
+effectiveUntil = 2027-06-30
+reason = "Not the installed version: pip picks a newer, fixed certifi"
+
+[[PackageOverrides]]
+name = "idna"
+version = "3.9.0"
+ecosystem = "PyPI"
+vulnerability.ignore = true
+effectiveUntil = 2027-06-30
+reason = "Not the installed version: pip picks a newer, fixed idna"
