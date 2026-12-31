@@ -24,6 +24,9 @@ APPLY_FIXES: all
 
 SHOW_ELAPSED_TIME: true
 
+# Merged report uploaded by CI to the GitHub Security tab
+SARIF_REPORTER: true
+
 # Paths ignored in the own settings of a linter, where no comment can be written:
 # - .devskim.json: git internals, MegaLinter reports and the skills lock file
 # - .jscpd.json: git internals, virtual environments and caches, which are not
