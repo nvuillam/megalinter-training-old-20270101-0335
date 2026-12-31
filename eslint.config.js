@@ -1,36 +1,36 @@
-const js = require("@eslint/js");
-const globals = require("globals");
-const tsParser = require("@typescript-eslint/parser");
-const tsPlugin = require("@typescript-eslint/eslint-plugin");
+const js = require('@eslint/js')
+const globals = require('globals')
+const tsParser = require('@typescript-eslint/parser')
+const tsPlugin = require('@typescript-eslint/eslint-plugin')
 
 module.exports = [
   js.configs.recommended,
   {
-    files: ["**/*.ts"],
+    files: ['**/*.ts'],
     languageOptions: {
       parser: tsParser,
       ecmaVersion: 2022,
-      sourceType: "module",
+      sourceType: 'module',
       globals: {
-        ...globals.browser,
-      },
+        ...globals.browser
+      }
     },
     plugins: {
-      "@typescript-eslint": tsPlugin,
+      '@typescript-eslint': tsPlugin
     },
     rules: {
       ...tsPlugin.configs.recommended.rules,
-      "no-unused-vars": "off",
-    },
+      'no-unused-vars': 'off'
+    }
   },
   {
     // This file is a CommonJS module run by Node: require and module exist there
-    files: ["eslint.config.js"],
+    files: ['eslint.config.js'],
     languageOptions: {
-      sourceType: "commonjs",
+      sourceType: 'commonjs',
       globals: {
-        ...globals.node,
-      },
-    },
-  },
-];
+        ...globals.node
+      }
+    }
+  }
+]
