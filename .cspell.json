@@ -1,5 +1,5 @@
 {
-  "description": "Words accepted as correct: tool and file names (devskim, pipx, pylint, pyrightconfig, pytest, shfmt, sqlfluff), docstrings, Python and Docker terms (healthcheck, pycache, pythonpath), MegaLinter linter keys (ISORT, JSONLINT, KUBECONFORM, SHELLCHECK, SQLFLUFF, TFLINT), the sample GitHub owner (octo) and the word hackathon",
+  "description": "Words accepted as correct: tool and file names (devskim, pipx, pylint, pyrightconfig, pytest, shfmt, sqlfluff), docstrings, Python and Docker terms (healthcheck, pycache, pythonpath), MegaLinter linter keys (ISORT, JSONLINT, KUBECONFORM, SHELLCHECK, SQLFLUFF, TFLINT), the sample GitHub owner (octo), the word hackathon, the names of the hackathon team and sparkline",
   "ignorePaths": [
     "**/node_modules/**",
     "**/vscode-extension/**",
@@ -40,7 +40,19 @@
     "stefanzweifel",
     "tflint",
     "venv",
-    "zizmor"
+    "zizmor",
+    "Aiko",
+    "Asantewaa",
+    "Iturralde",
+    "Kwame",
+    "Lindqvist",
+    "Okonkwo",
+    "Ravi",
+    "sparkline",
+    "Takahashi",
+    "Tomás",
+    "Venkataraghavan",
+    "pyyaml"
   ],
   "version": "0.2"
 }
