@@ -204,10 +204,12 @@ jobs:
           echo "PR Number - ${PR_NUMBER}"
           echo "PR URL - ${PR_URL}"
 
-      # Push new commit if applicable
+      # Push new commit if applicable, also when MegaLinter fails on errors it
+      # could not fix
       # (for now works only on PR from same repository, not from forks)
       - name: Prepare commit
         if: >-
+          (success() || failure()) &&
           steps.ml.outputs.has_updated_sources == 1 &&
           (
             env.APPLY_FIXES_EVENT == 'all' ||
@@ -228,6 +230,7 @@ jobs:
       - name: Commit and push applied linter fixes
         uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         if: >-
+          (success() || failure()) &&
           steps.ml.outputs.has_updated_sources == 1 &&
           (
             env.APPLY_FIXES_EVENT == 'all' ||
