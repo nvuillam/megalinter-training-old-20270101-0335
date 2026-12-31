@@ -1,4 +1,4 @@
-"""Patchwork API: lists the open pull requests of a repository and suggests reviewers."""
+"""Patchwork API: lists the open pull requests and suggests reviewers."""
 
 import json
 import sys
@@ -8,7 +8,8 @@ from .scoring import suggest_reviewers
 
 
 def handle_request(repo, author=None, count=3):
-    if author == None:
+    """Return the reviewers suggested for a repository, as JSON."""
+    if author is None:
         author = "unknown"
     if count < 0:
         raise ValueError("The number of reviewers cannot be negative")

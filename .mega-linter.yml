@@ -24,11 +24,18 @@ APPLY_FIXES: all
 
 SHOW_ELAPSED_TIME: true
 
+# Paths ignored in the own settings of a linter, where no comment can be written:
+# - .devskim.json: git internals, MegaLinter reports and the skills lock file
+# - .jscpd.json: git internals, virtual environments and caches, which are not
+#   our code, and .github/, where the MegaLinter workflow template and the
+#   installed agents repeat themselves
+
 # Skills and sub-agents installed from oxsecurity/megalinter, with their lock
 # file: the team does not write them, and an update overwrites any fix. No linter
 # checks these paths, security scanners included: keep our own files out of them
 # (.devskim.json repeats the lock file, as DevSkim does not get it from here)
-FILTER_REGEX_EXCLUDE: (\.agents/|\.claude/skills/|\.claude/agents/|\.github/agents/|skills-lock\.json)
+# web/dist/ and web/vendor/ are generated and vendored code we do not maintain
+FILTER_REGEX_EXCLUDE: (\.agents/|\.claude/skills/|\.claude/agents/|\.github/agents/|skills-lock\.json|web/dist/|web/vendor/)
 
 # Linters left out of MegaLinter, in CI and on developer machines
 DISABLE_LINTERS:
@@ -43,16 +50,16 @@ DISABLE_LINTERS:
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
-# Accepted lint debt, from the CI counts of 2026-12-31: today's errors pass, one
-# more fails. Lower each limit as errors are fixed, remove it at 0
-COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1: fetchDrafts copies fetchPulls
-DOCKERFILE_HADOLINT_DISABLE_ERRORS_IF_LESS_THAN: 4 # 3: image hygiene
-MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: README.md layout
-PYTHON_FLAKE8_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: long line, == None
-PYTHON_PYLINT_DISABLE_ERRORS_IF_LESS_THAN: 15 # 14: docstrings, == None
-PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1: == None
-SPELL_CSPELL_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: typos in README.md
-TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: unused variable, any type
+# MegaLinter does not install the dependencies of the API: pylint and ty need them
+# to resolve the imports
+PYTHON_PYLINT_PRE_COMMANDS:
+  - command: pip install requests pyyaml
+    venv: pylint
+    continue_if_failed: false
+PYTHON_TY_PRE_COMMANDS:
+  - command: pip install requests pyyaml
+    venv: ty
+    continue_if_failed: false
 
 # Checks external websites: its result changes without any change of the code,
 # so it reports without blocking
@@ -83,3 +90,4 @@ NATIVE_LINTERS:
   - TYPESCRIPT_ES
   - YAML_PRETTIER
   - YAML_YAMLLINT
+  - TERRAFORM_TERRAFORM_FMT

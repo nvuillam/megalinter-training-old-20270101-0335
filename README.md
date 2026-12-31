@@ -8,7 +8,7 @@
 Patchwork gathers the open pull requests of all your repositories in one place and suggests who
 should review each of them. It won the internal 48-hour hackathon.
 
-### What is inside
+## What is inside
 
 - `api/`: the Python service that reads the pull requests and scores the reviewers
 - `web/`: the TypeScript page that lists them
@@ -16,14 +16,29 @@ should review each of them. It won the internal 48-hour hackathon.
 - `db/`: the database schema
 - `config/`: the settings and the list of reviewers
 
-### Run it
+## Environment variables
 
+Secrets are not stored in the repository. Set these in your shell, or in the
+secret store of the server:
+
+| Variable                   | Used for                                                                                                           |
+|----------------------------|--------------------------------------------------------------------------------------------------------------------|
+| `PATCHWORK_API_KEY`        | Key sent to the code host to read the open pull requests. Required to read them                                    |
+| `PATCHWORK_DIGEST_WEBHOOK` | URL of the daily digest, password included, referenced by `config/notifications.yml`. Nothing sends the digest yet |
+
+```bash
+export PATCHWORK_API_KEY="<your key>"
+export PATCHWORK_DIGEST_WEBHOOK="<webhook URL>"
 ```
+
+## Run it
+
+```bash
 cd api && python -m patchwork.app octo/demo
 # or choose how many reviewers to suggest (default: 3)
 python -m patchwork.app octo/demo 5
 ```
 
-The API will recieve the repository name and return the suggested reviewrs.
+The API will receive the repository name and return the suggested reviewers.
 
 The design notes are in the [hackathon wiki](https://github.com/oxsecurity/patchwork-hackathon-notes/wiki).
