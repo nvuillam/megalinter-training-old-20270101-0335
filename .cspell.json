@@ -1,5 +1,5 @@
 {
-  "description": "Words accepted as correct: tool and file names (pipx, pylint, pyrightconfig, pytest, shfmt, sqlfluff), docstrings, Python and Docker terms (healthcheck, pycache, pythonpath), MegaLinter linter keys (ISORT, JSONLINT, KUBECONFORM, SHELLCHECK, SQLFLUFF, TFLINT), the sample GitHub owner (octo) and the word hackathon",
+  "description": "Words accepted as correct: tool and file names (devskim, pipx, pylint, pyrightconfig, pytest, shfmt, sqlfluff), docstrings, Python and Docker terms (healthcheck, pycache, pythonpath), MegaLinter linter keys (ISORT, JSONLINT, KUBECONFORM, SHELLCHECK, SQLFLUFF, TFLINT), the sample GitHub owner (octo) and the word hackathon",
   "ignorePaths": [
     "**/node_modules/**",
     "**/vscode-extension/**",
@@ -14,6 +14,7 @@
   "noConfigSearch": true,
   "words": [
     "artipacked",
+    "devskim",
     "hackathon",
     "healthcheck",
     "isort",

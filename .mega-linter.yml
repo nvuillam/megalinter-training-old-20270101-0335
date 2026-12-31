@@ -24,6 +24,12 @@ APPLY_FIXES: all
 
 SHOW_ELAPSED_TIME: true
 
+# Skills and sub-agents installed from oxsecurity/megalinter, with their lock
+# file: the team does not write them, and an update overwrites any fix. No linter
+# checks these paths, security scanners included: keep our own files out of them
+# (.devskim.json repeats the lock file, as DevSkim does not get it from here)
+FILTER_REGEX_EXCLUDE: (\.agents/|\.claude/skills/|\.claude/agents/|\.github/agents/|skills-lock\.json)
+
 # Linters left out of MegaLinter, in CI and on developer machines
 DISABLE_LINTERS:
   # Slow, and Trivy and OSV-Scanner find the same vulnerabilities

@@ -16,3 +16,7 @@ Instructions for the coding agents working in this repository.
 - Run the tests before you open a pull request. From the `api` folder:
   `uv run --no-project --with pytest python -m pytest`
 - Give the pull request a title that says what changes for the user
+- Check your work with MegaLinter on this machine before saying it is done:
+  `npx mega-linter-runner@beta --native`. CI also runs linters that this skips
+- Never disable a rule without asking the user first, in the configuration or
+  with a comment in the code
