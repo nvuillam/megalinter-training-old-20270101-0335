@@ -11,6 +11,11 @@ metadata:
   namespace: patchwork
   labels:
     app: patchwork-api
+  annotations:
+    checkov.io/skip1: CKV_K8S_14=The demo runs the newest build on purpose
+    checkov.io/skip2: CKV_K8S_43=The demo runs the newest build on purpose
+    checkov.io/skip3: CKV_K8S_8=The API is a one-shot command, there is no server to probe
+    checkov.io/skip4: CKV_K8S_9=The API is a one-shot command, there is no server to probe
 spec:
   replicas: 2
   selector:
@@ -29,8 +34,9 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
+        # The demo runs the newest build on purpose: no fixed tag or digest
         - name: api
-          image: ghcr.io/patchwork/api:latest
+          image: ghcr.io/patchwork/api:latest # DevSkim: ignore DS200005
           ports:
             - containerPort: 8080
           imagePullPolicy: Always

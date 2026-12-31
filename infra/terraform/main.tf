@@ -16,7 +16,13 @@ data "aws_caller_identity" "current" {}
 
 # The static page of Patchwork. Private: serve it through CloudFront to publish it
 resource "aws_s3_bucket" "web" {
+  #checkov:skip=CKV_AWS_144:Replication needs a second region, too much for a demo page
   bucket = "patchwork-web-demo"
+}
+
+resource "aws_s3_bucket_notification" "web" {
+  bucket      = aws_s3_bucket.web.id
+  eventbridge = true
 }
 
 resource "aws_s3_bucket_public_access_block" "web" {

@@ -52,7 +52,8 @@
     "Takahashi",
     "Tomás",
     "Venkataraghavan",
-    "pyyaml"
+    "pyyaml",
+    "eventbridge"
   ],
   "version": "0.2"
 }

@@ -1,3 +1,6 @@
 # DS-0026 (no HEALTHCHECK): the image runs a command that prints its result and
 # exits. There is no long-running service whose health could be checked.
 DS-0026
+
+# KSV-0013 (no fixed image tag): the demo runs the newest build on purpose
+KSV-0013

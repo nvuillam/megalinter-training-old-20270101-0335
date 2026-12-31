@@ -55,11 +55,15 @@ PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1: == None
 SPELL_CSPELL_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: typos in README.md
 TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2: unused variable, any type
 
-# MegaLinter does not install the dependencies of the API: pylint needs them to
-# resolve the imports
+# MegaLinter does not install the dependencies of the API: pylint and ty need them
+# to resolve the imports
 PYTHON_PYLINT_PRE_COMMANDS:
   - command: pip install requests pyyaml
     venv: pylint
+    continue_if_failed: false
+PYTHON_TY_PRE_COMMANDS:
+  - command: pip install requests pyyaml
+    venv: ty
     continue_if_failed: false
 
 # Checks external websites: its result changes without any change of the code,
