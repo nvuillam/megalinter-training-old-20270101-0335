@@ -20,6 +20,8 @@ should review each of them. It won the internal 48-hour hackathon.
 
 ```
 cd api && python -m patchwork.app octo/demo
+# or choose how many reviewers to suggest (default: 3)
+python -m patchwork.app octo/demo 5
 ```
 
 The API will recieve the repository name and return the suggested reviewrs.
