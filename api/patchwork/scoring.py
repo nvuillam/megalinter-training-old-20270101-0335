@@ -2,6 +2,7 @@
 
 
 def suggest_reviewers(pulls: list, author: str, count: int = 3) -> list[str]:
+    """Rank the reviewers of the pull requests, leaving out the author."""
     scores: dict[str, int] = {}
     for pull in pulls:
         reviewer = pull[2]
@@ -11,4 +12,5 @@ def suggest_reviewers(pulls: list, author: str, count: int = 3) -> list[str]:
 
 
 def review_label(count: int) -> str:
+    """Format the number of reviews for display."""
     return f"Reviews: {count}"
