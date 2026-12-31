@@ -15,7 +15,10 @@ provider "aws" {
 data "aws_caller_identity" "current" {}
 
 # The static page of Patchwork. Private: serve it through CloudFront to publish it
+# No access logs: they need a second bucket to keep, too much for a demo page
+#trivy:ignore:AVD-AWS-0089
 resource "aws_s3_bucket" "web" {
+  #checkov:skip=CKV_AWS_18:Access logs need a second bucket, too much for a demo page
   #checkov:skip=CKV_AWS_144:Replication needs a second region, too much for a demo page
   bucket = "patchwork-web-demo"
 }
