@@ -39,8 +39,13 @@ FILTER_REGEX_EXCLUDE: (\.agents/|\.claude/skills/|\.claude/agents/|\.github/agen
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
-# MegaLinter does not install the dependencies of the API: pylint and ty need them
-# to resolve the imports
+# MegaLinter does not install the dependencies of the API: mypy, pylint and ty need
+# them to resolve the imports
+PYTHON_MYPY_PRE_COMMANDS:
+  - command: pip install -r api/requirements.txt types-requests types-PyYAML
+    venv: mypy
+    cwd: workspace
+    continue_if_failed: false
 PYTHON_PYLINT_PRE_COMMANDS:
   - command: pip install requests pyyaml
     venv: pylint
@@ -49,6 +54,14 @@ PYTHON_TY_PRE_COMMANDS:
   - command: pip install requests pyyaml
     venv: ty
     continue_if_failed: false
+
+# One line summing up the run, counted from the result line of each linter in the
+# log of the run
+POST_COMMANDS:
+  - command: |
+      count() { grep -c "$1 Linted \[" megalinter-reports/megalinter.log; }
+      echo "Run summary: $(count ✅) linters passed, $(count ⚠️) with warnings, $(count ❌) with errors"
+    cwd: workspace
 
 # Linters run by native mode (without Docker). CI keeps running every active linter
 NATIVE_LINTERS:
