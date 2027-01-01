@@ -103,10 +103,10 @@ jobs:
       # MegaLinter
       - name: MegaLinter
 
-        # You can override MegaLinter flavor used to have faster performances
-        # More info at https://megalinter.io/latest/flavors/
-        # zizmor: not pinned to follow the beta channel, like MEGALINTER_VERSION
-        uses: oxsecurity/megalinter@beta # zizmor: ignore[unpinned-uses]
+        # Patchwork's custom flavor: an image with only the linters it runs
+        # https://github.com/nvuillam/megalinter-custom-flavor-patchwork-0101
+        # The beta tag follows the beta channel, like MEGALINTER_VERSION
+        uses: docker://ghcr.io/nvuillam/megalinter-custom-flavor-patchwork-0101/megalinter-custom-flavor:beta
 
         id: ml
 
