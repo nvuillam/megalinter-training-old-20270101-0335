@@ -1,0 +1,14 @@
+---
+# Proposes updates of the GitHub Actions used by the workflows
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait before proposing a new release, in case it is broken or compromised
+    cooldown:
+      default-days: 7
+    ignore:
+      # MegaLinter stays on its beta channel, like MEGALINTER_VERSION
+      - dependency-name: oxsecurity/megalinter
