@@ -7,8 +7,9 @@
 MEGALINTER_FLAVOR: all
 MEGALINTER_VERSION: beta
 
-# all, none, or list of linter keys
-APPLY_FIXES: all
+# Settings shared by the Patchwork repositories. One written below replaces the
+# shared one: name a list in CONFIG_PROPERTIES_TO_APPEND to add to it instead
+EXTENDS: https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
 
 # If you use ENABLE variable, all other languages/formats/tooling-formats will
 # be disabled by default
@@ -21,11 +22,6 @@ APPLY_FIXES: all
 # DISABLE:
 # - COPYPASTE # Uncomment to disable checks of excessive copy-pastes
 # - SPELL # Uncomment to disable checks of spelling mistakes
-
-SHOW_ELAPSED_TIME: true
-
-# Merged report uploaded by CI to the GitHub Security tab
-SARIF_REPORTER: true
 
 # Paths ignored in the own settings of a linter, where no comment can be written:
 # - .devskim.json: git internals, MegaLinter reports and the skills lock file
@@ -40,16 +36,6 @@ SARIF_REPORTER: true
 # web/dist/ and web/vendor/ are generated and vendored code we do not maintain
 FILTER_REGEX_EXCLUDE: (\.agents/|\.claude/skills/|\.claude/agents/|\.github/agents/|skills-lock\.json|web/dist/|web/vendor/)
 
-# Linters left out of MegaLinter, in CI and on developer machines
-DISABLE_LINTERS:
-  # Slow, and Trivy and OSV-Scanner find the same vulnerabilities
-  - REPOSITORY_GRYPE
-  # The next ones fail when a website they depend on fails
-  - TERRAFORM_TFLINT
-  - KUBERNETES_KUBECONFORM
-  - JSON_V8R
-  - YAML_V8R
-
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
@@ -63,11 +49,6 @@ PYTHON_TY_PRE_COMMANDS:
   - command: pip install requests pyyaml
     venv: ty
     continue_if_failed: false
-
-# Checks external websites: its result changes without any change of the code,
-# so it reports without blocking
-DISABLE_ERRORS_LINTERS:
-  - SPELL_LYCHEE
 
 # Linters run by native mode (without Docker). CI keeps running every active linter
 NATIVE_LINTERS:
@@ -95,6 +76,3 @@ NATIVE_LINTERS:
   - YAML_PRETTIER
   - YAML_YAMLLINT
   - TERRAFORM_TERRAFORM_FMT
-
-# Stop any linter still running after 3 minutes
-LINTER_TIMEOUT_SECONDS: 180
