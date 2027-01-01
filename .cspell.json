@@ -1,5 +1,5 @@
 {
-  "description": "Words accepted as correct: tool and file names (devskim, pipx, pylint, pyrightconfig, pytest, shfmt, sqlfluff), report formats (SARIF), docstrings, Python and Docker terms (healthcheck, pycache, pythonpath), MegaLinter linter keys (ISORT, JSONLINT, KUBECONFORM, SHELLCHECK, SQLFLUFF, TFLINT), the sample GitHub owner (octo), the word hackathon, the names of the hackathon team and sparkline, and the Python packages certifi and idna. Ignored paths: git internals, and installed or locked dependencies we do not write",
+  "description": "Words accepted as correct: tool and file names (devskim, mypy, pipx, pylint, pyrightconfig, pytest, shfmt, sqlfluff), report formats (SARIF), docstrings, Python and Docker terms (healthcheck, pycache, pythonpath), MegaLinter linter keys (ISORT, JSONLINT, KUBECONFORM, SHELLCHECK, SQLFLUFF, TFLINT), the sample GitHub owner (octo), the word hackathon, the names of the hackathon team and sparkline, and the Python packages certifi and idna. Ignored paths: git internals, and installed or locked dependencies we do not write",
   "ignorePaths": ["**/node_modules/**", "**/.git/**", "package-lock.json"],
   "language": "en",
   "noConfigSearch": true,
@@ -13,6 +13,7 @@
     "jsonlint",
     "kubeconform",
     "megalinter",
+    "mypy",
     "nocasematch",
     "octo",
     "oxsecurity",
