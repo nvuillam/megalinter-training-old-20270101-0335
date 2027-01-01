@@ -94,3 +94,6 @@ NATIVE_LINTERS:
   - YAML_PRETTIER
   - YAML_YAMLLINT
   - TERRAFORM_TERRAFORM_FMT
+
+# Stop any linter still running after 3 minutes
+LINTER_TIMEOUT_SECONDS: 180
