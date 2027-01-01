@@ -55,15 +55,12 @@ PYTHON_TY_PRE_COMMANDS:
     venv: ty
     continue_if_failed: false
 
-# One line summing up the run, counted from the log of each linter. The marker
-# written before the linters leaves out the logs of earlier runs
-PRE_COMMANDS:
-  - command: mkdir -p megalinter-reports && touch megalinter-reports/.run-start
-    cwd: workspace
+# One line summing up the run, counted from the result line of each linter in the
+# log of the run
 POST_COMMANDS:
   - command: |
-      count() { find megalinter-reports/linters_logs -name "*-$1.log" -newer megalinter-reports/.run-start | wc -l; }
-      echo "Run summary: $(count SUCCESS) linters passed, $(count WARNING) with warnings, $(count ERROR) with errors"
+      count() { grep -c "$1 Linted \[" megalinter-reports/megalinter.log; }
+      echo "Run summary: $(count ✅) linters passed, $(count ⚠️) with warnings, $(count ❌) with errors"
     cwd: workspace
 
 # Linters run by native mode (without Docker). CI keeps running every active linter
