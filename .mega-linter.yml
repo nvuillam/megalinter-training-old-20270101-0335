@@ -39,8 +39,15 @@ FILTER_REGEX_EXCLUDE: (\.agents/|\.claude/skills/|\.claude/agents/|\.github/agen
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
-# MegaLinter does not install the dependencies of the API: pylint and ty need them
-# to resolve the imports
+# MegaLinter does not install the dependencies of the API: mypy, pylint and ty need
+# them to resolve the imports
+# With venv, MegaLinter first moves to the folder of that virtual environment:
+# $OLDPWD is the folder it left, the repository root because of cwd: workspace
+PYTHON_MYPY_PRE_COMMANDS:
+  - command: pip install -r "$OLDPWD/api/requirements.txt" types-requests types-PyYAML
+    venv: mypy
+    cwd: workspace
+    continue_if_failed: false
 PYTHON_PYLINT_PRE_COMMANDS:
   - command: pip install requests pyyaml
     venv: pylint
